@@ -27,7 +27,7 @@ factory = IacFactory(name="E-Commerce Platform")
 
 # Define components
 api_gateway = Gateway("API Gateway", domain_type="Public", technology="AWS API Gateway")
-web_app = Container("Web Application", domain_type="Web", technology="React")
+web_app = Container("Web Application", domain_type="Web", technology="Juris.js")
 api_service = Container("API Service", domain_type="Application", technology="Node.js")
 database = Rdms("User Database", domain_type="Data", technology="PostgreSQL")
 

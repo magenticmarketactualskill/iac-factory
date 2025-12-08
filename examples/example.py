@@ -20,7 +20,7 @@ def main():
     api_gateway = Gateway("api-gateway", domain_type="Public", technology="AWS API Gateway")
 
     # Web-tier components
-    web_frontend = Container("web-frontend", domain_type="Web", technology="React")
+    web_frontend = Container("web-frontend", domain_type="Web", technology="Juris.js")
 
     # Application-tier components
     auth_service = Container("auth-service", domain_type="Application", technology="Node.js")

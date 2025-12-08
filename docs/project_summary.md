@@ -142,7 +142,7 @@ The package organizes infrastructure components into four architectural domains,
 | Domain | Purpose | Typical Components | Example Technologies |
 |--------|---------|-------------------|---------------------|
 | **Public** | Internet-facing entry points | API Gateways, Load Balancers | AWS API Gateway, CloudFront, NGINX |
-| **Web** | User interface and presentation | Web Servers, Frontend Applications | React, Vue.js, Static Sites |
+| **Web** | User interface and presentation | Web Servers, Frontend Applications | Rect, Juris.js, Vue.js, Static Sites |
 | **Application** | Business logic and processing | Microservices, APIs, Functions | Node.js, Python, Java Services |
 | **Data** | Data persistence and caching | Databases, Caches, Archives | PostgreSQL, Redis, S3 |
 
@@ -199,7 +199,7 @@ factory = IacFactory(name="E-Commerce Platform")
 
 # Define components
 api_gateway = Gateway("API Gateway", domain_type="Public")
-web_app = Container("Web Application", domain_type="Web", technology="React")
+web_app = Container("Web Application", domain_type="Web", technology="Juris.js")
 api_service = Container("API Service", domain_type="Application", technology="Node.js")
 database = Rdms("User Database", domain_type="Data", technology="PostgreSQL")
 
