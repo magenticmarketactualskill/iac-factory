@@ -7,8 +7,8 @@ for both platforms from the same component definitions.
 import sys
 sys.path.insert(0, '.')
 
-from factory import IacFactory
-from components import Gateway, Lambda, Container, Rdms, Cache, Archive
+from iac_factory.factory import IacFactory
+from iac_factory.components import Gateway, Lambda, Container, Rdms, Cache, Archive
 
 print("=" * 80)
 print("IAC-FACTORY: Multi-Platform Infrastructure Code Generation")

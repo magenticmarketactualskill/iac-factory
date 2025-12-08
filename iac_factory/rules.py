@@ -89,6 +89,17 @@ class Rule(ABC):
 class ComponentRule(Rule):
     """Base class for component validation rules."""
     
+    def validate(self, target, report: ValidationReport) -> None:
+        """
+        Validate a component.
+        
+        Args:
+            target: The component to validate
+            report: ValidationReport to add messages to
+        """
+        self.validate_name(target, report)
+        self.validate_domain(target, report)
+    
     def validate_name(self, component, report: ValidationReport) -> None:
         """Validate component name."""
         name = component.name
@@ -125,6 +136,17 @@ class ComponentRule(Rule):
 
 class ConnectionRule(Rule):
     """Base class for connection validation rules."""
+    
+    def validate(self, target, report: ValidationReport) -> None:
+        """
+        Validate a connection.
+        
+        Args:
+            target: The connection to validate
+            report: ValidationReport to add messages to
+        """
+        self.validate_direction(target, report)
+        self.validate_properties(target, report)
     
     # Valid connection patterns (source_domain -> dest_domain)
     VALID_PATTERNS = {
@@ -186,6 +208,18 @@ class ConnectionRule(Rule):
 
 class ArchitectureRule(Rule):
     """Rules for overall architecture validation."""
+    
+    def validate(self, target, report: ValidationReport) -> None:
+        """
+        Validate architecture (factory).
+        
+        Args:
+            target: The factory to validate
+            report: ValidationReport to add messages to
+        """
+        self.validate_scale(target, report)
+        self.validate_component_connections(target, report)
+        self.detect_circular_dependencies(target, report)
     
     MAX_COMPONENTS = 50
     MAX_CONNECTIONS = 100

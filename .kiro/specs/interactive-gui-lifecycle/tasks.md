@@ -1,6 +1,6 @@
 # Implementation Plan
 
-- [ ] 1. Set up project structure and core backend infrastructure
+- [x] 1. Set up project structure and core backend infrastructure
   - Create directory structure for GUI module (gui/frontend, gui/backend)
   - Set up FastAPI application with basic routing
   - Configure CORS for local development
@@ -8,29 +8,29 @@
   - Create basic HTML template for serving frontend
   - _Requirements: 1.1_
 
-- [ ] 2. Implement enhanced IacFactory with state management
+- [x] 2. Implement enhanced IacFactory with state management
   - Extend IacFactory class with component state tracking
   - Implement to_json() serialization method
   - Implement from_json() deserialization method
   - Add component_states dictionary to track deployment states
   - _Requirements: 1.5, 7.1, 7.3_
 
-- [ ] 2.1 Write property test for design serialization round-trip
+- [x] 2.1 Write property test for design serialization round-trip
   - **Property 4: Design persistence round-trip**
   - **Validates: Requirements 1.5, 7.1, 7.3**
 
-- [ ] 3. Implement DesignManager for persistence
+- [x] 3. Implement DesignManager for persistence
   - Create DesignManager class with CRUD operations
   - Implement file-based storage for designs (JSON files)
   - Add design listing and metadata management
   - Implement design validation on load
   - _Requirements: 7.1, 7.2, 7.3, 7.4_
 
-- [ ] 3.1 Write property test for invalid file format rejection
+- [x] 3.1 Write property test for invalid file format rejection
   - **Property 30: Invalid file formats are rejected**
   - **Validates: Requirements 7.4**
 
-- [ ] 4. Create backend API endpoints for design management
+- [x] 4. Create backend API endpoints for design management
   - Implement POST /api/designs (create design)
   - Implement GET /api/designs/{id} (load design)
   - Implement PUT /api/designs/{id} (update design)
@@ -38,52 +38,52 @@
   - Implement GET /api/designs (list designs)
   - _Requirements: 7.1, 7.2, 7.3_
 
-- [ ] 5. Create backend API endpoints for component operations
+- [x] 5. Create backend API endpoints for component operations
   - Implement POST /api/designs/{id}/components (add component)
   - Implement PUT /api/designs/{id}/components/{cid} (update component)
   - Implement DELETE /api/designs/{id}/components/{cid} (delete component)
   - Add validation for component properties
   - _Requirements: 1.2, 1.4, 8.1_
 
-- [ ] 5.1 Write property test for domain type validation
+- [x] 5.1 Write property test for domain type validation
   - **Property 32: Domain type validation**
   - **Validates: Requirements 8.1**
 
-- [ ] 6. Create backend API endpoints for connection operations
+- [x] 6. Create backend API endpoints for connection operations
   - Implement POST /api/designs/{id}/connections (add connection)
   - Implement PUT /api/designs/{id}/connections/{cid} (update connection)
   - Implement DELETE /api/designs/{id}/connections/{cid} (delete connection)
   - Add validation for connection source/destination
   - _Requirements: 2.1, 2.3, 2.4, 8.2_
 
-- [ ] 6.1 Write property test for connection validation
+- [x] 6.1 Write property test for connection validation
   - **Property 33: Connection validation checks component existence**
   - **Validates: Requirements 8.2**
 
-- [ ] 6.2 Write property test for connection deletion
+- [x] 6.2 Write property test for connection deletion
   - **Property 8: Connection deletion removes from all representations**
   - **Validates: Requirements 2.4**
 
-- [ ] 7. Implement code generation endpoints
+- [x] 7. Implement code generation endpoints
   - Implement POST /api/designs/{id}/generate/mermaid
   - Implement POST /api/designs/{id}/generate/pulumi
   - Implement POST /api/designs/{id}/generate/cdk
   - Add file export functionality
   - _Requirements: 3.1, 3.2, 3.3, 3.5_
 
-- [ ] 7.1 Write property test for Mermaid generation
+- [x] 7.1 Write property test for Mermaid generation
   - **Property 10: Mermaid generation produces valid output**
   - **Validates: Requirements 3.1**
 
-- [ ] 7.2 Write property test for Pulumi generation
+- [x] 7.2 Write property test for Pulumi generation
   - **Property 11: Pulumi generation produces valid output**
   - **Validates: Requirements 3.2**
 
-- [ ] 7.3 Write property test for CDK generation
+- [x] 7.3 Write property test for CDK generation
   - **Property 12: CDK generation produces valid output**
   - **Validates: Requirements 3.3**
 
-- [ ] 8. Set up Juris.js frontend structure
+- [x] 8. Set up Juris.js frontend structure
   - Create index.html with Juris.js integration
   - Set up basic application state management
   - Create main application component
@@ -91,7 +91,7 @@
   - Add CSS styling framework
   - _Requirements: 1.1_
 
-- [ ] 9. Implement component palette in Juris.js
+- [x] 9. Implement component palette in Juris.js
   - Create ComponentPalette component
   - Display all component types (Gateway, Container, Lambda, Cache, Rdms, Archive)
   - Implement drag initiation for each component type
@@ -99,7 +99,7 @@
   - Group components by category
   - _Requirements: 1.1, 1.2_
 
-- [ ] 10. Implement canvas component with SVG rendering
+- [x] 10. Implement canvas component with SVG rendering
   - Create Canvas component with SVG element
   - Implement zoom and pan functionality
   - Handle drop events for component creation
@@ -107,15 +107,15 @@
   - Implement component selection on click
   - _Requirements: 1.1, 1.2, 1.3_
 
-- [ ] 10.1 Write property test for component creation from drag-and-drop
+- [x] 10.1 Write property test for component creation from drag-and-drop
   - **Property 1: Component creation from drag-and-drop**
   - **Validates: Requirements 1.2**
 
-- [ ] 10.2 Write property test for component selection
+- [x] 10.2 Write property test for component selection
   - **Property 2: Component selection displays properties**
   - **Validates: Requirements 1.3**
 
-- [ ] 11. Implement connection drawing on canvas
+- [x] 11. Implement connection drawing on canvas
   - Add connection mode toggle
   - Implement click-and-drag connection creation
   - Render connections as SVG paths with arrows
@@ -123,15 +123,15 @@
   - Add connection deletion functionality
   - _Requirements: 2.1, 2.2, 2.4, 2.5_
 
-- [ ] 11.1 Write property test for connection creation
+- [x] 11.1 Write property test for connection creation
   - **Property 5: Connection creation between components**
   - **Validates: Requirements 2.1**
 
-- [ ] 11.2 Write property test for connection rendering with arrows
+- [x] 11.2 Write property test for connection rendering with arrows
   - **Property 9: Connections render with directional arrows**
   - **Validates: Requirements 2.5**
 
-- [ ] 12. Implement properties panel component
+- [x] 12. Implement properties panel component
   - Create PropertiesPanel component
   - Display component properties (name, domain_type, technology)
   - Display connection properties (label, technology)
@@ -140,19 +140,19 @@
   - Display validation errors inline
   - _Requirements: 1.3, 1.4, 2.2, 2.3, 8.3_
 
-- [ ] 12.1 Write property test for property modifications
+- [x] 12.1 Write property test for property modifications
   - **Property 3: Property modifications are validated and applied**
   - **Validates: Requirements 1.4**
 
-- [ ] 12.2 Write property test for connection property updates
+- [x] 12.2 Write property test for connection property updates
   - **Property 7: Connection property updates are immediate**
   - **Validates: Requirements 2.3**
 
-- [ ] 12.3 Write property test for validation error display
+- [x] 12.3 Write property test for validation error display
   - **Property 34: Validation errors are displayed**
   - **Validates: Requirements 8.3**
 
-- [ ] 13. Implement save/load functionality in frontend
+- [x] 13. Implement save/load functionality in frontend
   - Add save button that calls backend API
   - Add load button with file picker
   - Implement design state serialization
@@ -160,11 +160,11 @@
   - Add unsaved changes indicator
   - _Requirements: 7.1, 7.2, 7.3, 7.5_
 
-- [ ] 13.1 Write property test for unsaved changes tracking
+- [x] 13.1 Write property test for unsaved changes tracking
   - **Property 31: Modifications set unsaved flag**
   - **Validates: Requirements 7.5**
 
-- [ ] 14. Implement code viewer component
+- [x] 14. Implement code viewer component
   - Create CodeViewer component
   - Add tabs for Mermaid, Pulumi, and CDK code
   - Implement syntax highlighting
@@ -172,15 +172,15 @@
   - Add export to file functionality
   - _Requirements: 3.4, 3.5_
 
-- [ ] 14.1 Write property test for generated code display
+- [x] 14.1 Write property test for generated code display
   - **Property 13: Generated code is displayed**
   - **Validates: Requirements 3.4**
 
-- [ ] 14.2 Write property test for file export
+- [x] 14.2 Write property test for file export
   - **Property 14: Export creates files**
   - **Validates: Requirements 3.5**
 
-- [ ] 15. Checkpoint - Ensure all tests pass
+- [x] 15. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 16. Implement DeploymentOrchestrator class
