@@ -1,10 +1,11 @@
 """
 IacFactory class for orchestrating infrastructure components and generating outputs.
 """
-from typing import List, Dict
+from typing import List, Dict, Optional
 from collections import defaultdict
 from .base import IacBase
 from .connection import Connection
+from .rules import Validator, ValidationReport, ValidationError
 
 
 class IacFactory:
@@ -12,16 +13,19 @@ class IacFactory:
     Factory class for managing IaC components and generating Pulumi code and Mermaid diagrams.
     """
     
-    def __init__(self, name: str = "Infrastructure"):
+    def __init__(self, name: str = "Infrastructure", strict: bool = False):
         """
         Initialize the IacFactory.
         
         Args:
             name: Name of the infrastructure project
+            strict: If True, validation errors prevent code generation
         """
         self._name = name
         self._components: List[IacBase] = []
         self._connections: List[Connection] = []
+        self._strict = strict
+        self._validator = Validator()
     
     @property
     def name(self) -> str:
@@ -310,9 +314,60 @@ class IacFactory:
         with open(filepath, 'w') as f:
             f.write(self.generate_cdk_code())
     
+    def validate(self, raise_on_error: bool = None) -> ValidationReport:
+        """
+        Validate the factory configuration.
+        
+        Args:
+            raise_on_error: If True, raise ValidationError on errors.
+                          If None, uses factory's strict setting.
+        
+        Returns:
+            ValidationReport with all validation messages
+            
+        Raises:
+            ValidationError: If validation fails and raise_on_error is True
+        """
+        report = self._validator.validate_factory(self)
+        
+        should_raise = raise_on_error if raise_on_error is not None else self._strict
+        
+        if should_raise and report.has_errors:
+            raise ValidationError(report)
+        
+        return report
+    
+    def get_validation_report(self) -> ValidationReport:
+        """
+        Get a validation report without raising exceptions.
+        
+        Returns:
+            ValidationReport with all validation messages
+        """
+        return self._validator.validate_factory(self)
+    
+    def add_rule(self, rule):
+        """
+        Add a custom validation rule.
+        
+        Args:
+            rule: ComponentRule, ConnectionRule, or ArchitectureRule instance
+        """
+        from .rules import ComponentRule, ConnectionRule, ArchitectureRule
+        
+        if isinstance(rule, ComponentRule):
+            self._validator.add_component_rule(rule)
+        elif isinstance(rule, ConnectionRule):
+            self._validator.add_connection_rule(rule)
+        elif isinstance(rule, ArchitectureRule):
+            self._validator.add_architecture_rule(rule)
+        else:
+            raise TypeError(f"Invalid rule type: {type(rule)}")
+    
     def __repr__(self) -> str:
         return (
             f"IacFactory(name='{self._name}', "
             f"components={len(self._components)}, "
-            f"connections={len(self._connections)})"
+            f"connections={len(self._connections)}, "
+            f"strict={self._strict})"
         )

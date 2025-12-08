@@ -21,6 +21,15 @@ from .components import (
 )
 from .connection import Connection
 from .factory import IacFactory
+from .rules import (
+    ValidationReport,
+    ValidationError,
+    ValidationLevel,
+    ComponentRule,
+    ConnectionRule,
+    ArchitectureRule,
+    Validator,
+)
 
 __all__ = [
     "IacBase",
@@ -34,4 +43,11 @@ __all__ = [
     "Archive",
     "Connection",
     "IacFactory",
+    "ValidationReport",
+    "ValidationError",
+    "ValidationLevel",
+    "ComponentRule",
+    "ConnectionRule",
+    "ArchitectureRule",
+    "Validator",
 ]
