@@ -29,6 +29,8 @@ setup(
     python_requires=">=3.8",
     install_requires=[
         "pulumi>=3.0.0",
+        "aws-cdk-lib>=2.0.0",
+        "constructs>=10.0.0",
     ],
     extras_require={
         "dev": [
