@@ -10,7 +10,7 @@ setup(
     name="iac-factory",
     version="0.1.0",
     author="Manus AI",
-    description="A Python package for generating Pulumi IaC components and Mermaid diagrams",
+    description="Define cloud infrastructure once, export to multiple IaC tools (Pulumi, AWS CDK) with automatic diagram generation",
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/yourusername/iac-factory",

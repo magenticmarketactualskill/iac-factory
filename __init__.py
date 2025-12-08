@@ -1,8 +1,9 @@
 """
-iac-factory: A Python package for generating IaC components and Mermaid diagrams.
+iac-factory: Define cloud infrastructure once, export to multiple IaC tools.
 
-This package provides a simplified interface for creating infrastructure as code
-using Pulumi or AWS CDK and generating corresponding C4 architecture diagrams using Mermaid.
+This package provides a component-based approach to infrastructure definition,
+with code generation for multiple IaC tools (Pulumi, AWS CDK) and automatic
+C4 architecture diagram generation using Mermaid.
 """
 
 __version__ = "0.1.0"
